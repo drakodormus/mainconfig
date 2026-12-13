@@ -1365,7 +1365,7 @@ DIVISION_HISTORY_DAYS = 183
 CERTIFICATIONS = {
     ["Logistics"] = { Weapons = { "ent_spawner", "weapon_lvsrepair", "rope_tool" }, Entitys = {} },
     ["Military Police"] = { Weapons = { "ent_spawner", "weapon_cuff_elastic"}, Entitys = {} },
-	["Pathfinder"] = { Weapons = {"paradrop_murlock"}, Entitys = {}, Requires = { "DIVISION_3FJ", "DIVISION_101ST" } },
+	["Pathfinder, 101st AND FM ONLY"] = { Weapons = {"paradrop_murlock"}, Entitys = {} },
 }
 paradrop_murlock
 -- Vehicle assignments
