@@ -1414,7 +1414,7 @@ FLAMETHROWERS = {
 
 -- Binoculars
 BINOCULARS = {
-    Classes = { "doi_atow_binocularsus", "doi_atow_binocularscw", "doi_atow_binocularsde" },
+    Classes = { "doi_atow_binocularsus", "doi_atow_binocularscw", "doi_atow_binocularsde", "gred_artisweps_ww2_axis", "gred_artisweps_ww2_allies" },
     Range = 1000, -- metres
     MaxMarkers = 40,
 }
@@ -1638,15 +1638,15 @@ LOADOUT_WEAPONS = {
         Fact = "Italy's First World War pistol. Its locking was too weak for the 9mm Parabellum, so it fired a weaker 9mm Glisenti round. Still issued in 1940." },
   
 --Soviet Weapons
-  { Class = "zz_mg24", Price = 8000, Category = "Soviet Weapons", Side = "axis", Requires = { "Machine Gunner" },
+  { Class = "zz_mg24", Price = 8000, Category = "Soviet Weapons", Side = "axis", slot = "primary", Requires = { "Machine Gunner" },
         Fact = "The Degtyaryov machine gun is a light machine gun chambered in the 7.62×54mmR cartridge. Making it lightweight and easly manouverable, becoming the favorite LMG for the soviet army." },
-    { Class = "cw_ber_svt40", Price = 5500, Category = "Soviet Weapons", Side = "axis",
+    { Class = "cw_ber_svt40", Price = 5500, Category = "Soviet Weapons", Side = "both",
         Fact = "The SVT-40 is a semi-automatic battle rifle developed in the Soviet Union. Now captured and used by the Ostlegion." },
-    { Class = "cw_ber_avt40", Price = 5500, Category = "Soviet Weapons", Side = "axis",
+    { Class = "cw_ber_avt40", Price = 5500, Category = "Soviet Weapons", Side = "both",
         Fact = "The Automatic version of the SVT-40." },
-    { Class = "cw_schmosin", Price = 1200, Category = "Soviet Weapons", Slot = "primary", Side = "axis", Default = { "DIVISION_OST" },
+    { Class = "cw_schmosin", Price = 1200, Category = "Soviet Weapons", slot = "primary", Side = "axis", Default = { "DIVISION_OST" },
         Fact = "Developed from 1882 to 1891, it was used by the armed forces of the Russian Empire and is now in a vital rifle in the Red Army." },
-    { Class = "weapon_nik_shpaginthegreat", Price = 7000, Category = "Soviet Weapons", Slot = "primary", Side = "axis",
+    { Class = "weapon_nik_shpaginthegreat", Price = 7000, Category = "Soviet Weapons", slot = "primary", Side = "axis",
         Fact = "The PPSh-41 is a selective-fire, open-bolt, blowback submachine gun that fires the 7.62×25mm Tokarev round. It was designed by Georgy Shpagin in the Soviet Union to be a cheaper and simplified alternative to the PPD-40.." },
 
     -- Flamethrowers
@@ -1743,6 +1743,18 @@ WEAPON_STATS = {
 
 }
 
+Add("EntityTakeDamage", "ATRifle_ArmorBypass", function(target, dmg)
+    local atk = dmg:GetAttacker()
+    if not (IsValid(atk) and atk:IsPlayer()) then return end
+    local wep = atk:GetActiveWeapon()
+    if not IsValid(wep) then return end
+    local class = wep:GetClass():lower()
+    if class ~= "atr_boys" and class ~= "pzb39" then return end
+    if not target.LVS then return end
+
+    dmg:SetDamageType(DMG_BLAST)
+    dmg:SetDamage(500)
+end)
 -- Journals
 JOURNAL = {
     MaxPages = 40,
