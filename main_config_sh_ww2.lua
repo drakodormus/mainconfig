@@ -1053,7 +1053,7 @@ ROLES = {
                 Max = 5,
                 Models = {},
                 Weapons = {},
-                SpawnWeapons = {"Atr_boys", "ent_spawner", "weapon_lvsmines"},
+                SpawnWeapons = {"atr_boys", "ent_spawner", "weapon_lvsmines"},
                 Prefix = "AT"
             },
             {
@@ -1328,7 +1328,7 @@ DIVISION_OST = {
                 Max = 5,
                 Models = {},
                 Weapons = {},
-                SpawnWeapons = {"Pzb39", "ent_spawner", "weapon_lvsmines"},
+                SpawnWeapons = {"pzb39", "ent_spawner", "weapon_lvsmines"},
                 Prefix = "AT"
             },
             {
@@ -1452,14 +1452,12 @@ LOADOUT_CATEGORIES = {
     { Name = "Melee", Slot = "misc" },
     { Name = "Binoculars", Slot = "misc" },
     { Name = "Grenades", Slot = "misc" },
-    { Name = "Italian Weapons", Slot = "primary" },
-	{ Name = "Soviet Weapons", Slot = "primary" },
 }
 
 -- Loadout ranks
 LOADOUT_RANKS = {
-    NCO = { DIVISION_29TH = "Sergeant", DIVISION_101ST = "Sergeant", DIVISION_50TH = "Sergeant", DIVISION_21ST = "Unteroffizier", DIVISION_3FJ = "Unteroffizier" },
-    Officer = { DIVISION_29TH = "Second Lieutenant", DIVISION_101ST = "Second Lieutenant", DIVISION_50TH = "Second Lieutenant", DIVISION_21ST = "Leutnant", DIVISION_3FJ = "Leutnant" },
+    NCO = { DIVISION_29TH = "Sergeant", DIVISION_101ST = "Sergeant", DIVISION_50TH = "Sergeant", DIVISION_21ST = "Unteroffizier", DIVISION_3FJ = "Unteroffizier", DIVISION_OST = "Unteroffizier" },
+    Officer = { DIVISION_29TH = "Second Lieutenant", DIVISION_101ST = "Second Lieutenant", DIVISION_50TH = "Second Lieutenant", DIVISION_21ST = "Leutnant", DIVISION_3FJ = "Leutnant",  DIVISION_OST = "Leutnant" },
 }
 
 -- Loadout weapons
@@ -1626,27 +1624,27 @@ LOADOUT_WEAPONS = {
         Fact = "The Stielhandgranate 24, the 'potato masher'. Its wooden handle let it be thrown further than most grenades." },
 
     -- Italian Weapons
-    { Class = "carcano_1891", Price = 1200, Category = "Italian Weapons", Side = "axis",
+    { Class = "carcano_1891", Price = 1200, Category = "Rifles", Side = "axis",
         Fact = "The Fucile Modello 91, Italy's service rifle in both world wars. It fired a light 6.5mm round from a six-round clip, which dropped out of the bottom of the magazine once the last round was chambered." },
-    { Class = "mab_38", Price = 5500, Category = "Italian Weapons", Side = "axis",
+    { Class = "mab_38", Price = 5500, Category = "Submachine guns", Side = "axis",
         Fact = "Tullio Marengoni's Moschetto Automatico Beretta, finely machined and fitted with two triggers: the front for single shots, the rear for automatic. After 1943 the Germans took it into service as well." },
-       { Class = "breda30", Price = 8000, Category = "Italian Weapons", Side = "axis",
+       { Class = "breda30", Price = 8000, Category = "Light machine guns", Side = "axis",
         Fact = "Italy's standard light machine gun of the war, fed from a fixed 20-round magazine loaded with stripper clips. Its rounds had to be oiled to extract, and the dust of North Africa made it notorious." },
-    { Class = "m1934", Price = 1200, Category = "Italian Weapons", Slot = "secondary", Side = "axis",
+    { Class = "m1934", Price = 1200, Category = "Pistols", Slot = "secondary", Side = "axis",
         Fact = "The Italian army's standard pistol: a compact blowback in 9mm Corto with a seven-round magazine, and a favourite souvenir of Allied soldiers." },
-    { Class = "glisenti", Price = 1000, Category = "Italian Weapons", Slot = "secondary", Side = "axis",
+    { Class = "glisenti", Price = 1000, Category = "Pistols", Slot = "secondary", Side = "axis",
         Fact = "Italy's First World War pistol. Its locking was too weak for the 9mm Parabellum, so it fired a weaker 9mm Glisenti round. Still issued in 1940." },
   
 --Soviet Weapons
-  { Class = "zz_mg24", Price = 8000, Category = "Soviet Weapons", Side = "axis", slot = "primary", Requires = { "Machine Gunner" },
+  { Class = "zz_mg24", Price = 8000, Category = "Light machine guns", Side = "axis", slot = "primary", Requires = { "Machine Gunner" },
         Fact = "The Degtyaryov machine gun is a light machine gun chambered in the 7.62×54mmR cartridge. Making it lightweight and easly manouverable, becoming the favorite LMG for the soviet army." },
-    { Class = "cw_ber_svt40", Price = 5500, Category = "Soviet Weapons", Side = "both",
+    { Class = "cw_ber_svt40", Price = 5500, Category = "Carbines", Side = "both",
         Fact = "The SVT-40 is a semi-automatic battle rifle developed in the Soviet Union. Now captured and used by the Ostlegion." },
-    { Class = "cw_ber_avt40", Price = 5500, Category = "Soviet Weapons", Side = "both",
+    { Class = "cw_ber_avt40", Price = 5500, Category = "Carbines", Side = "both",
         Fact = "The Automatic version of the SVT-40." },
-    { Class = "cw_schmosin", Price = 1200, Category = "Soviet Weapons", slot = "primary", Side = "axis", Default = { "DIVISION_OST" },
+    { Class = "cw_schmosin", Price = 1200, Category = "Rifles", slot = "primary", Side = "axis", Default = { "DIVISION_OST" },
         Fact = "Developed from 1882 to 1891, it was used by the armed forces of the Russian Empire and is now in a vital rifle in the Red Army." },
-    { Class = "weapon_nik_shpaginthegreat", Price = 7000, Category = "Soviet Weapons", slot = "primary", Side = "axis",
+    { Class = "weapon_nik_shpaginthegreat", Price = 7000, Category = "Submachine guns", slot = "primary", Side = "axis",
         Fact = "The PPSh-41 is a selective-fire, open-bolt, blowback submachine gun that fires the 7.62×25mm Tokarev round. It was designed by Georgy Shpagin in the Soviet Union to be a cheaper and simplified alternative to the PPD-40.." },
 
     -- Flamethrowers
@@ -1724,8 +1722,8 @@ WEAPON_STATS = {
 	-- Anti-tank
     doi_bazooka = { ReloadSpeed = 1.4 },
     doi_panzerschreck = { ReloadSpeed = 1.4 },
-    Pzb39 = { ReloadSpeed = 1.4, VehicleDamage = 1500},
-	Atr_boys = { ReloadSpeed = 1.4, VehicleDamage = 1500 },
+    pzb39 = { ReloadSpeed = 1.4, VehicleDamage = 1500},
+	atr_boys = { ReloadSpeed = 1.4, VehicleDamage = 1500 },
 	
 	-- Italian
     carcano_1891= { Damage = 80, Recoil = 1.6, Range = 150, Falloff = 0.1 },
@@ -1742,19 +1740,6 @@ WEAPON_STATS = {
     cw_ber_svt40 = { Damage = 50, Recoil = 1, HorizontalRecoilMod = 1, Range = 50, Falloff = 0.3 },
 
 }
-
-Add("EntityTakeDamage", "ATRifle_ArmorBypass", function(target, dmg)
-    local atk = dmg:GetAttacker()
-    if not (IsValid(atk) and atk:IsPlayer()) then return end
-    local wep = atk:GetActiveWeapon()
-    if not IsValid(wep) then return end
-    local class = wep:GetClass():lower()
-    if class ~= "atr_boys" and class ~= "pzb39" then return end
-    if not target.LVS then return end
-
-    dmg:SetDamageType(DMG_BLAST)
-    dmg:SetDamage(500)
-end)
 -- Journals
 JOURNAL = {
     MaxPages = 40,
