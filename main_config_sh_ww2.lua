@@ -1496,7 +1496,7 @@ LOADOUT_WEAPONS = {
     { Class = "doi_atow_ithaca37", Price = 5000, Category = "Shotguns", Side = "allies",
         Fact = "Ithaca's pump shotgun, bought by the US Army during the war for guard duty, military police and fighting at close quarters." },
  { Class = "Sjogren_shotgun", Price = 5000, Category = "Shotguns", Side = "allies",
-        Fact = "The Sjögren Inertia Shotgun is a 12–16 gauge semi-automatic shotgun that was designed by the Swedish inventor Carl Axel Theodor Sjögren, initially manufactured by AB Svenska Vapen- och Ammunitionsfabriken in Sweden."},
+        Fact = "The Sjögren Inertia Shotgun is a 12–16 gauge semi-automatic shotgun that was designed by the Swedish inventor Carl Axel Theodor Sjögren, initially manufactured by AB Svenska Vapen- och Ammunitionsfabriken in Sweden." },
 	
     { Class = "doi_atow_rossrifle", Price = 2400, Category = "Rifles", Side = "allies",
         Fact = "Canada's straight-pull rifle. It jammed in the mud of 1915 and was pulled from the front, but in 1940 Ross rifles were issued again to the British Home Guard and to Canadian units at home." },
@@ -1555,7 +1555,7 @@ LOADOUT_WEAPONS = {
         Fact = "A Radio that is directly linked to outside fire support." },
     
     -- Axis: primary
-    { Class = "doi_atow_k98k", Price = 0, Category = "Rifles", Side = "axis", Default = true,
+    { Class = "doi_atow_k98k", Price = 0, Category = "Rifles", Side = "axis", Default = { "DIVISION_21ST", "DIVISION_3FJ" },
         Fact = "The Mauser Karabiner 98k, the German army's standard rifle for the whole war. Accurate and robust, and with a scope it armed the German snipers who held up the Allies in Normandy." },
     { Class = "doi_atow_g43", Price = 3600, Category = "Rifles", Side = "axis",
         Fact = "Germany's semi-automatic rifle, with a ten-round detachable magazine and a rail for a scope. Issued to marksmen and some infantry units from 1943." },
@@ -1720,11 +1720,13 @@ WEAPON_STATS = {
     doi_atow_c96 = { Damage = 34, Recoil = 1.8, AimSpread = 0.006, HorizontalRecoilMod = 1, Range = 25, Falloff = 0.3 },
     doi_atow_bayonetde = { Damage = 55, HeavyDamage = 100 },
     doi_atow_etoolde = { Damage = 55, HeavyDamage = 100 },
-    -- Anti-tank
+   
+	-- Anti-tank
     doi_bazooka = { ReloadSpeed = 1.4 },
     doi_panzerschreck = { ReloadSpeed = 1.4 },
     Pzb39 = { ReloadSpeed = 1.4, VehicleDamage = 500},
 	Atr_boys = { ReloadSpeed = 1.4, VehicleDamage = 500 },
+	
 	-- Italian
     Carcano_1891= { Damage = 80, Recoil = 1.6, Range = 150, Falloff = 0.1 },
     Mab_38= { Damage = 34, Recoil = 1.35, HorizontalRecoilMod = 0.75, Range = 35, Falloff = 0.3 },
@@ -1732,7 +1734,7 @@ WEAPON_STATS = {
     M1934 = { Damage = 28, Recoil = 0.8, HorizontalRecoilMod = 1, Range = 25, Falloff = 0.3 },
     Glisenti = { Damage = 28, Recoil = 0.85, HorizontalRecoilMod = 1, Range = 25, Falloff = 0.3 },
     
-	-- Soviet
+	--Soviet
 	Cw_schmosin = { Damage = 80, Recoil = 1.6, Range = 150, Falloff = 0.1 },
     Weapon_nik_shpaginthegreat = { Damage = 30, Recoil = 1.35, HorizontalRecoilMod = 0.75, Range = 36, Falloff = 0.3 },
     Zz_mg24 = { Damage = 55, Recoil = 2, AimSpread = 0.007, HorizontalRecoilMod = 1.25, Range = 80, Falloff = 0.2 },
