@@ -933,15 +933,6 @@ ROLES = {
                 SpawnWeapons = {"weapon_murlock_engineering_builder", "ent_spawner"},
                 Prefix = "MG"
             },
-            {
-                Name = "Pathfinder",
-                Default = false,
-                Models = {},
-                Weapons = {},
-                SpawnWeapons = {"paradrop_murlock"},
-                Prefix = "PF",
-		        Max = 4
-            },
 			{
                 Name = "Engineer",
                 Core = true,
@@ -1374,7 +1365,9 @@ DIVISION_HISTORY_DAYS = 183
 CERTIFICATIONS = {
     ["Logistics"] = { Weapons = { "ent_spawner", "weapon_lvsrepair", "rope_tool" }, Entitys = {} },
     ["Military Police"] = { Weapons = { "ent_spawner", "weapon_cuff_elastic"}, Entitys = {} },
+	["Pathfinder"] = { Weapons = {"paradrop_murlock"}, Entitys = {}, Requires = { "DIVISION_3FJ", "DIVISION_101ST" } },
 }
+paradrop_murlock
 -- Vehicle assignments
 VEHICLE_CERT_VEHICLES = {}
 
